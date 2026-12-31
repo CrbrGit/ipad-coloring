@@ -25,7 +25,9 @@ final class PageModel {
 
     @ObservationIgnored private let store: Store
     @ObservationIgnored private let reducesMotion: Bool
-    @ObservationIgnored private var hasWarned = false, isClosed = false, isSkipped = false
+    @ObservationIgnored private var hasWarned = false
+    @ObservationIgnored private var isClosed = false
+    @ObservationIgnored private var isSkipped = false
     @ObservationIgnored private var began: ContinuousClock.Instant?
     @ObservationIgnored private var pause: Task<Void, Never>?
 
@@ -58,7 +60,7 @@ final class PageModel {
     /// The part of a colour's areas that is done.
     func part(_ number: Int) -> Double { 1 - Double(game.left[number]) / Double(game.sizes[number]) }
     /// The drawing's own colours for free colouring, in addition to the standard ones. A line drawing has none.
-    private(set) lazy var ownColours: [Colour] = {
+    @ObservationIgnored private(set) lazy var ownColours: [Colour] = {
         var seen = Set(Colour.standard)
         return shapes.ink == nil ? game.drawing.palette.filter { seen.insert($0).inserted } : []
     }()

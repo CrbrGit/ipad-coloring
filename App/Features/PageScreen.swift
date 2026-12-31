@@ -1,5 +1,6 @@
 import ColoringCore
 import SpriteKit
+import SwiftData
 import SwiftUI
 
 /// Prepares the page, then shows it.
