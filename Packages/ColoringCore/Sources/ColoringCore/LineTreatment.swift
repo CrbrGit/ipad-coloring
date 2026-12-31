@@ -18,7 +18,10 @@ extension Treatment {
     private static func onPaper(_ picture: Pixels) -> [Float] {
         let (data, width, height) = (picture.data, picture.width, picture.height), block = (max(width, height) + 31) / 32
         let W = (width + block - 1) / block, H = (height + block - 1) / block
-        var light = (0..<(width * height)).map { i in Float(0.3 * Double(data[4 * i]) + 0.59 * Double(data[4 * i + 1]) + 0.11 * Double(data[4 * i + 2])) }
+        var light = (0..<(width * height)).map { (i: Int) -> Float in
+            let red = 0.3 * Double(data[4 * i]), green = 0.59 * Double(data[4 * i + 1]), blue = 0.11 * Double(data[4 * i + 2])
+            return Float(red + green + blue)
+        }
         // The light part of each block, and of the whole picture.
         var histograms = [[UInt32]](repeating: [UInt32](repeating: 0, count: 256), count: W * H), whole = [UInt32](repeating: 0, count: 256)
         for y in 0..<height {
@@ -37,11 +40,15 @@ extension Treatment {
             return best
         }
         for y in 0..<height {
-            let v = max(0, min(Double(H - 1), (Double(y) + 0.5) / Double(block) - 0.5)), v0 = Int(v), v1 = min(H - 1, v0 + 1), fv = v - Double(v0)
+            let middleY: Double = (Double(y) + 0.5) / Double(block) - 0.5
+            let v = max(0, min(Double(H - 1), middleY)), v0 = Int(v), v1 = min(H - 1, v0 + 1), fv = v - Double(v0)
             for x in 0..<width {
-                let u = max(0, min(Double(W - 1), (Double(x) + 0.5) / Double(block) - 0.5)), u0 = Int(u), u1 = min(W - 1, u0 + 1), fu = u - Double(u0)
-                let upper = paper[v0 * W + u0] * (1 - fu) + paper[v0 * W + u1] * fu, lower = paper[v1 * W + u0] * (1 - fu) + paper[v1 * W + u1] * fu
-                light[y * width + x] = Float(Double(light[y * width + x]) / (upper * (1 - fv) + lower * fv))
+                let middleX: Double = (Double(x) + 0.5) / Double(block) - 0.5
+                let u = max(0, min(Double(W - 1), middleX)), u0 = Int(u), u1 = min(W - 1, u0 + 1), fu = u - Double(u0)
+                let upper: Double = paper[v0 * W + u0] * (1 - fu) + paper[v0 * W + u1] * fu
+                let lower: Double = paper[v1 * W + u0] * (1 - fu) + paper[v1 * W + u1] * fu
+                let here: Double = upper * (1 - fv) + lower * fv
+                light[y * width + x] = Float(Double(light[y * width + x]) / here)
             }
         }
         return light
