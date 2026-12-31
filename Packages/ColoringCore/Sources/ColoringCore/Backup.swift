@@ -3,13 +3,14 @@ import Foundation
 /// Everything the player created, as one file. The format of the web app, so that a player can move from one to the other.
 public struct Backup: Sendable {
     public struct Settings: Codable, Equatable, Sendable {
-        public var sounds = true, showTimer = false, table = "mist", mode = Game.Mode.numbers
+        public var sounds = true, animations = true, showTimer = false, table = "mist", mode = Game.Mode.numbers
 
         public init() {}
         /// Keeps only usable values.
         public init(from decoder: any Decoder) throws {
             guard let values = try? decoder.container(keyedBy: CodingKeys.self) else { return }
             sounds = (try? values.decode(Bool.self, forKey: .sounds)) ?? sounds
+            animations = (try? values.decode(Bool.self, forKey: .animations)) ?? animations
             showTimer = (try? values.decode(Bool.self, forKey: .showTimer)) ?? showTimer
             table = (try? values.decode(String.self, forKey: .table)) ?? table
             mode = (try? values.decode(Game.Mode.self, forKey: .mode)) ?? mode

@@ -6,6 +6,7 @@ import UniformTypeIdentifiers
 struct SettingsView: View {
     @Environment(\.modelContext) private var context
     @AppStorage(SettingKey.sounds) private var sounds = true
+    @AppStorage(SettingKey.animations) private var animations = true
     @AppStorage(SettingKey.showTimer) private var showsTimer = false
     @State private var file: BackupFile?
     @State private var isPreparing = false
@@ -29,6 +30,7 @@ struct SettingsView: View {
             Form {
                 Section("Colouring") {
                     Toggle("Sounds", isOn: $sounds)
+                    Toggle("Animations", isOn: $animations)
                     Toggle("Show Timer", isOn: $showsTimer)
                     LabeledContent("Background") { TableChoice() }
                 }

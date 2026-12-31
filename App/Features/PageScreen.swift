@@ -8,7 +8,7 @@ struct PageLoader: View {
     let game: Game
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
-    @Environment(\.accessibilityReduceMotion) private var reducesMotion
+    @AppStorage(SettingKey.animations) private var animations = true
     @AppStorage(SettingKey.table) private var table = TableStyle.mist
     @State private var model: PageModel?
     @State private var failed = false
@@ -30,7 +30,7 @@ struct PageLoader: View {
         .statusBarHidden()
         .task {
             guard model == nil else { return }
-            model = await PageModel.make(game, store: Store(context: context), reducesMotion: reducesMotion)
+            model = await PageModel.make(game, store: Store(context: context), reducesMotion: !animations)
             failed = model == nil
         }
     }
@@ -43,6 +43,7 @@ struct PageScreen: View {
     @AppStorage(SettingKey.showTimer) private var showsTimer = false
     @AppStorage(SettingKey.table) private var table = TableStyle.mist
     @AppStorage(SettingKey.sounds) private var sounds = true
+    @AppStorage(SettingKey.animations) private var animations = true
     @State private var reference: CGImage?
     @State private var showsOptions = false
     @State private var isLeaving = false
@@ -153,6 +154,7 @@ struct PageScreen: View {
     private var options: some View {
         VStack(alignment: .leading, spacing: 14) {
             Toggle("Sounds", isOn: $sounds)
+            Toggle("Animations", isOn: $animations).onChange(of: animations) { model.reducesMotion = !animations }
             Toggle("Show Timer", isOn: $showsTimer).accessibilityIdentifier("show-timer")
             TableChoice()
         }
@@ -229,7 +231,7 @@ private struct ClockLabel: View {
 private struct PaletteView: View {
     static let height: CGFloat = 92
     let model: PageModel
-    @Environment(\.accessibilityReduceMotion) private var reducesMotion
+    @AppStorage(SettingKey.animations) private var animations = true
     @State private var isMixing = false
 
     var body: some View {
@@ -261,7 +263,7 @@ private struct PaletteView: View {
 
     private func move(_ reader: ScrollViewProxy, to pot: PageModel.PotID?) {
         guard let pot else { return }
-        withAnimation(reducesMotion ? nil : .easeInOut(duration: 0.35)) { reader.scrollTo(pot, anchor: .center) }
+        withAnimation(animations ? .easeInOut(duration: 0.35) : nil) { reader.scrollTo(pot, anchor: .center) }
     }
 
     private func numbered(_ n: Int) -> some View {
@@ -273,7 +275,7 @@ private struct PaletteView: View {
         }
         .buttonStyle(.plain)
         .disabled(part == 1)
-        .modifier(Nudge(turn: isNudged && !reducesMotion ? model.nudge?.turn ?? 0 : 0))
+        .modifier(Nudge(turn: isNudged && animations ? model.nudge?.turn ?? 0 : 0))
         .accessibilityLabel(Text("Colour \(n + 1), \(part.percent) done"))
         .accessibilityAddTraits(model.number == n ? .isSelected : [])
         .accessibilityIdentifier("pot-\(n)")

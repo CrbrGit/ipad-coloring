@@ -8,7 +8,7 @@ import Testing
 
     @Test func aBackupOfTheWebAppIsRead() throws {
         let backup = try Backup(file: web)
-        #expect(backup.settings.table == "sage" && backup.settings.mode == .free && !backup.settings.sounds && backup.settings.showTimer)
+        #expect(backup.settings.table == "sage" && backup.settings.mode == .free && !backup.settings.sounds && backup.settings.animations && backup.settings.showTimer)
         #expect(backup.games.count == 2 && backup.finished.count == 1 && backup.photos.count == 1)
         let numbers = try backup.games[0].entry.game(), free = try backup.games[1].entry.game()
         #expect(numbers.steps.map(\.area) == [0, 1, 2, 3, 4] && numbers.hints == 2 && numbers.seconds == 61 && numbers.mode == .numbers)
@@ -35,9 +35,9 @@ import Testing
         games.append(["picture": "../evil"])
         content["games"] = games
         content["photos"] = [["id": "p-1"], 5]
-        content["settings"] = ["table": 7, "mode": "other", "sounds": false]
+        content["settings"] = ["table": 7, "mode": "other", "sounds": false, "animations": false]
         let backup = try Backup(file: JSONSerialization.data(withJSONObject: content))
         #expect(backup.games.count == 1 && backup.finished.count == 1 && backup.photos.isEmpty)
-        #expect(backup.settings.table == "mist" && backup.settings.mode == .numbers && !backup.settings.sounds)
+        #expect(backup.settings.table == "mist" && backup.settings.mode == .numbers && !backup.settings.sounds && !backup.settings.animations)
     }
 }

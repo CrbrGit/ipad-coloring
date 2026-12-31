@@ -24,7 +24,7 @@ final class PageModel {
     var saveFailed = false
 
     @ObservationIgnored private let store: Store
-    @ObservationIgnored private let reducesMotion: Bool
+    @ObservationIgnored var reducesMotion: Bool { didSet { sheet.reducesMotion = reducesMotion } }
     @ObservationIgnored private var hasWarned = false
     @ObservationIgnored private var isClosed = false
     @ObservationIgnored private var isSkipped = false

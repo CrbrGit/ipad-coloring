@@ -134,7 +134,7 @@ private func testImage(width: Int = 900, height: Int = 600) -> CGImage {
         defer { defaults.removePersistentDomain(forName: name) }
         #expect(Backup.Settings.current(defaults) == Backup.Settings() && !Backup.Settings().showTimer)
         var settings = Backup.Settings()
-        (settings.table, settings.mode, settings.sounds, settings.showTimer) = ("navy", .free, false, true)
+        (settings.table, settings.mode, settings.sounds, settings.animations, settings.showTimer) = ("navy", .free, false, false, true)
         settings.apply(to: defaults)
         #expect(Backup.Settings.current(defaults) == settings)
         settings.table = "plaid"

@@ -35,7 +35,7 @@ struct FinishOverlay: View {
     let makeRoom: (CGFloat) -> Void
     let done: () -> Void
     @AccessibilityFocusState private var titleFocused: Bool
-    @Environment(\.accessibilityReduceMotion) private var reducesMotion
+    @AppStorage(SettingKey.animations) private var animations = true
     @AppStorage(SettingKey.showTimer) private var showsTimer = false
     @State private var arrived = false
 
@@ -61,8 +61,8 @@ struct FinishOverlay: View {
 
     private var symbol: some View {
         Text(verbatim: summary.celebration.symbol).font(.system(size: 54))
-            .scaleEffect(arrived || reducesMotion ? 1 : 0.1)
-            .rotationEffect(.degrees(arrived || reducesMotion ? 0 : -40))
+            .scaleEffect(arrived || !animations ? 1 : 0.1)
+            .rotationEffect(.degrees(arrived || !animations ? 0 : -40))
             .animation(.bouncy(duration: 0.9, extraBounce: 0.25).delay(0.25), value: arrived)
             .accessibilityHidden(true)
     }

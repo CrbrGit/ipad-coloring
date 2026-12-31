@@ -3,6 +3,8 @@ import SwiftUI
 
 enum SettingKey {
     static let sounds = "sounds"
+    /// Whatever the system asks for: the end is dull without them.
+    static let animations = "animations"
     static let showTimer = "showTimer"
     static let table = "table"
     static let mode = "mode"
@@ -46,6 +48,7 @@ extension Backup.Settings {
     static func current(_ defaults: UserDefaults = .standard) -> Self {
         var settings = Self()
         settings.sounds = defaults.object(forKey: SettingKey.sounds) as? Bool ?? settings.sounds
+        settings.animations = defaults.object(forKey: SettingKey.animations) as? Bool ?? settings.animations
         settings.showTimer = defaults.object(forKey: SettingKey.showTimer) as? Bool ?? settings.showTimer
         settings.table = defaults.string(forKey: SettingKey.table) ?? settings.table
         settings.mode = defaults.string(forKey: SettingKey.mode).flatMap(Game.Mode.init) ?? settings.mode
@@ -54,6 +57,7 @@ extension Backup.Settings {
 
     func apply(to defaults: UserDefaults = .standard) {
         defaults.set(sounds, forKey: SettingKey.sounds)
+        defaults.set(animations, forKey: SettingKey.animations)
         defaults.set(showTimer, forKey: SettingKey.showTimer)
         if TableStyle(rawValue: table) != nil { defaults.set(table, forKey: SettingKey.table) }
         defaults.set(mode.rawValue, forKey: SettingKey.mode)

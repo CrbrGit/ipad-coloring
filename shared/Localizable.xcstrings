@@ -441,6 +441,22 @@
         }
       }
     },
+    "Animations": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Animations"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Animations"
+          }
+        }
+      }
+    },
     "Area %lld": {
       "localizations": {
         "en": {
