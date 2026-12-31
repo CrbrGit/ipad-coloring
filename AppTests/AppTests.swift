@@ -180,7 +180,7 @@ private func testImage(width: Int = 900, height: Int = 600) -> CGImage {
 
     @Test func aRealPictureBecomesADrawing() async throws {
         let file = try Data(contentsOf: samples.appending(path: "thumbs/p-b09076dcb03dbea6.jpg"))
-        let made = try #require(await PictureFiles.draw(try #require(await PictureFiles.decode(file, maxPixels: 4096))))
+        let image = try #require(await PictureFiles.decode(file, maxPixels: 4096)), made = try #require(await PictureFiles.draw(image))
         #expect(made.drawing.areas.count > 50 && made.drawing.palette.count > 10)
     }
 
