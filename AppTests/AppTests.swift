@@ -168,10 +168,9 @@ private func testImage(width: Int = 900, height: Int = 600) -> CGImage {
     @Test(arguments: [UTType.jpeg, .png, .heic]) func aPhotoBecomesADrawing(type: UTType) async throws {
         let file = try #require(PictureFiles.encode(testImage(), type, quality: 0.9))
         // Several at once: decoding must not take the threads that everything else needs.
-        let images = await withTaskGroup(of: CGImage?.self) { group in
-            for _ in 0..<8 { group.addTask { await PictureFiles.decode(file, maxPixels: 4096) } }
-            return await group.reduce(into: [CGImage]()) { if let image = $1 { $0.append(image) } }
-        }
+        let tasks = (0..<8).map { _ in Task.detached { await PictureFiles.decode(file, maxPixels: 4096) } }
+        var images: [CGImage] = []
+        for task in tasks { if let image = await task.value { images.append(image) } }
         #expect(images.count == 8 && images.allSatisfy { $0.width == 900 && $0.height == 600 })
         let made = try #require(await PictureFiles.draw(images[0]))
         #expect((1...3).contains(made.drawing.level) && made.drawing.areas.count >= 3 && made.thumb.starts(with: [0xFF, 0xD8]))
