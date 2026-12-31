@@ -55,14 +55,14 @@ jobs:
           ONLY: ${{ inputs.only }}
         run: scripts/watch_connections.sh scripts/build.sh test "$DEVICE" "$ONLY"
       - name: Collect screenshots
-        if: ${{ !cancelled() && inputs.tests }}
+        if: ${{ always() && inputs.tests }}
         run: |
           for result in build/*.xcresult; do
             [ -e "$result" ] || continue
             xcrun xcresulttool export attachments --path "$result" --output-path build/screenshots
           done
       - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() && inputs.tests }}
+        if: ${{ always() && inputs.tests }}
         with:
           name: screenshots
           path: build/screenshots

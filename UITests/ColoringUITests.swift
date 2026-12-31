@@ -201,20 +201,22 @@ final class ColoringUITests: XCTestCase {
         keep("no-library")
     }
 
-    func testEveryCelebration() {
-        for show in ["balloons", "fireworks", "stars"] {
-            let app = launch(["-nearly-done", "-celebration", show])
-            open(app)
-            finish(app, areas: 3)
-            // First the finished picture and the show alone, then the message.
-            sleep(6)
-            keep("show-\(show)")
-            XCTAssert(app.buttons["done"].waitForExistence(timeout: 30))
-            sleep(1)
-            keep("message-\(show)")
-            app.buttons["done"].tap()
-            app.terminate()
-        }
+    func testBalloons() { celebrate("balloons") }
+    func testFireworks() { celebrate("fireworks") }
+    func testStars() { celebrate("stars") }
+
+    private func celebrate(_ show: String) {
+        let app = launch(["-nearly-done", "-mode", "free", "-celebration", show])
+        open(app)
+        app.buttons["finish"].tap()
+        // First the finished picture and the show alone, then the message.
+        sleep(6)
+        keep("show-\(show)")
+        XCTAssert(app.buttons["done"].waitForExistence(timeout: 30))
+        sleep(1)
+        keep("message-\(show)")
+        app.buttons["done"].tap()
+        XCTAssert(app.buttons["daily"].waitForExistence(timeout: 15))
     }
 
     func testFrenchUpright() {
