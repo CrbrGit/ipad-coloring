@@ -1,0 +1,65 @@
+name: Coloring
+options:
+  bundleIdPrefix: org.coloring
+  deploymentTarget: { iOS: "26.0" }
+  developmentLanguage: en
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_EMIT_LOC_STRINGS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    # Address of the picture library, ending in a slash. Empty: the app never uses the network and has only the player's own photos.
+    LIBRARY_URL: ""
+packages:
+  ColoringCore: { path: Packages/ColoringCore }
+targets:
+  Coloring:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - path: shared/Localizable.xcstrings
+      - path: shared/InfoPlist.xcstrings
+    dependencies:
+      - package: ColoringCore
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Colouring
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, fr]
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        ITSAppUsesNonExemptEncryption: false
+        LibraryURL: $(LIBRARY_URL)
+        LSApplicationCategoryType: public.app-category.entertainment
+    settings:
+      base:
+        # iPad only. Must be set here: XcodeGen gives each target its own default.
+        TARGETED_DEVICE_FAMILY: "2"
+        PRODUCT_BUNDLE_IDENTIFIER: org.coloring.app
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  ColoringTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [AppTests, &samples { path: Packages/ColoringCore/Tests/ColoringCoreTests/Resources/library, type: folder, buildPhase: resources }]
+    dependencies: [{ target: Coloring }]
+    settings: { base: { GENERATE_INFOPLIST_FILE: YES } }
+  ColoringUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests, *samples]
+    dependencies: [{ target: Coloring }]
+    settings: { base: { GENERATE_INFOPLIST_FILE: YES, SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated } }
+schemes:
+  Coloring:
+    build: { targets: { Coloring: all } }
+    test: { targets: [ColoringTests, ColoringUITests] }
