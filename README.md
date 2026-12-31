@@ -8,7 +8,10 @@ A colouring app for iPad (iPadOS 26 or later), in English and French. No ads, no
 - Gallery with a replay of each finished drawing, to share as a picture or a film, and milestones
 - Backup file, the same as that of the web version
 
-> **Status:** new. The core (rules, drawing, treatment of photos, backup) passes its tests; the app itself has not passed its automated tests yet, and nothing has been tried on a real iPad.
+| ![A page to colour by numbers](docs/page.jpg) | ![A finished drawing](docs/finished.jpg) |
+|---|---|
+
+> **Status:** new. It passes its automated tests: the core on a Mac, the app in the simulator of an iPad Air 3 with iPadOS 26.5, by numbers and freely, own photos, restart, both languages and orientations. Not tried yet: a real iPad, its speed and memory, a real picture library over the internet, VoiceOver, and the system's windows for choosing photos, sharing and backup files.
 
 It does what the [web version](https://github.com/CrbrGit/ipad-coloring-web) does, which also makes the picture library. Its sisters are a jigsaw puzzle [for iPad](https://github.com/CrbrGit/ipad-jigsaw) and [for the web](https://github.com/CrbrGit/ipad-jigsaw-web).
 
@@ -45,7 +48,7 @@ Add it to the files in `shared` and to `CFBundleLocalizations` in `project.yml`.
 
 ## Picture credits
 
-Author, source and licence of a picture come from the library and are shown in the app before colouring starts, under "About this picture". The pictures used by the tests are CC0; their authors and sources are in [catalog.json](Packages/ColoringCore/Tests/ColoringCoreTests/Resources/library/catalog.json).
+Author, source and licence of a picture come from the library and are shown in the app before colouring starts, under "About this picture". The pictures used by the tests and shown above are CC0; their authors and sources are in [catalog.json](Packages/ColoringCore/Tests/ColoringCoreTests/Resources/library/catalog.json).
 
 ## Licence
 
