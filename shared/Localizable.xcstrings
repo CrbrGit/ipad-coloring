@@ -1609,18 +1609,18 @@
         }
       }
     },
-    "No ads, no purchases, no tracking. The app only connects to its own server, to fetch new pictures; your pictures and drawings stay on this iPad.": {
+    "No ads, no purchases, no tracking. The app only connects to GitHub, to fetch pictures; your pictures and drawings stay on this iPad.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No ads, no purchases, no tracking. The app only connects to its own server, to fetch new pictures; your pictures and drawings stay on this iPad."
+            "value": "No ads, no purchases, no tracking. The app only connects to GitHub, to fetch pictures; your pictures and drawings stay on this iPad."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aucune publicité, aucun achat, aucun suivi. L'app ne se connecte qu'à son propre serveur, pour y chercher de nouvelles images ; vos images et vos dessins restent sur cet iPad."
+            "value": "Aucune publicité, aucun achat, aucun suivi. L'app ne se connecte qu'à GitHub, pour récupérer des images ; vos images et vos dessins restent sur cet iPad."
           }
         }
       }

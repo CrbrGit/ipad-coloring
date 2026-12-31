@@ -49,7 +49,7 @@ struct SettingsView: View {
                 } footer: {
                     VStack(alignment: .leading, spacing: 8) {
                         if library.isUsed {
-                            Text("No ads, no purchases, no tracking. The app only connects to its own server, to fetch new pictures; your pictures and drawings stay on this iPad.")
+                            Text("No ads, no purchases, no tracking. The app only connects to GitHub, to fetch pictures; your pictures and drawings stay on this iPad.")
                         } else {
                             Text("No ads, no purchases, no tracking. The app never connects to the internet; your pictures and drawings stay on this iPad.")
                         }

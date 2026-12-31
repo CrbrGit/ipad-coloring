@@ -411,7 +411,7 @@ nonisolated final class StubServer: URLProtocol, @unchecked Sendable {
         try serve([1, 2])
         await open().update(.init())
         let before = Catalog.shared.all
-        for (status, text) in [(200, "<html>"), (200, #"{"format":2,"pictures":[]}"#), (404, ""), (503, "")] {
+        for (status, text) in [(200, "<html>"), (200, #"{"format":2,"pictures":[]}"#), (404, ""), (429, ""), (503, "")] {
             answerList(status, text)
             let library = open()
             await library.update(.init())
@@ -424,6 +424,11 @@ nonisolated final class StubServer: URLProtocol, @unchecked Sendable {
         await library.update(.init())
         #expect(offered.count == 3 && library.stored == [id(1), id(2)] && library.isIncomplete)
         #expect(await !library.ensure(id(3)))
+        // Nor is a file that is far too large.
+        StubServer.answers.withLock { $0["/coloring/library/drawings/\(id(3))-2.bin"] = (200, fox.file + Data(count: 1_000_000)) }
+        #expect(await !library.ensure(id(3)))
+        StubServer.answers.withLock { $0["/coloring/library/drawings/\(id(3))-2.bin"] = (200, fox.file) }
+        #expect(await library.ensure(id(3)))
     }
 
     @Test func tryingAgainAsksAtOnce() async throws {

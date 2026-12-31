@@ -3,8 +3,7 @@
 #   scripts/build.sh sim          build for the simulator and run all static checks
 #   scripts/build.sh test [name]  unit and UI tests; name is a simulator, default "iPad Pro 13-inch (M5)";
 #                                 set SIMULATOR_OS to choose its version
-#   scripts/build.sh ipa          unsigned build/Coloring.ipa for AltStore or SideStore;
-#                                 set LIBRARY_URL to the https address of a picture library to fetch pictures from
+#   scripts/build.sh ipa          unsigned build/Coloring.ipa for AltStore or SideStore
 set -euo pipefail
 cd "$(dirname "$0")/.."
 xcodegen generate --quiet
@@ -35,10 +34,9 @@ case "${1:-sim}" in
     ;;
   ipa)
     rm -rf build/Coloring.xcarchive build/Payload build/Coloring.ipa
-    quiet archive "${common[@]}" -configuration Release -destination 'generic/platform=iOS' -archivePath build/Coloring.xcarchive "LIBRARY_URL=${LIBRARY_URL:-}"
+    quiet archive "${common[@]}" -configuration Release -destination 'generic/platform=iOS' -archivePath build/Coloring.xcarchive
     found=$(/usr/libexec/PlistBuddy -c 'Print :LibraryURL' build/Coloring.xcarchive/Products/Applications/Coloring.app/Info.plist)
-    [ "$found" = "${LIBRARY_URL:-}" ] || { echo "The library address did not get into the app" >&2; exit 1; }
-    if [ -n "$found" ]; then echo "fetches pictures from the library"; else echo "no library address: this app stays offline"; fi
+    case "$found" in https://*/) echo "LibraryURL: $found" ;; *) echo "LibraryURL is not in the app" >&2; exit 1 ;; esac
     scripts/check_privacy.sh build/Coloring.xcarchive/Products/Applications/Coloring.app
     cp -R build/Coloring.xcarchive/Products/Applications build/Payload
     (cd build && zip -qry Coloring.ipa Payload -x '*.DS_Store' && rm -rf Payload)
