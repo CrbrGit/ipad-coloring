@@ -195,6 +195,45 @@ final class ColoringUITests: XCTestCase {
         XCTAssert(app.buttons["my-picture"].waitForNonExistence(timeout: 10))
     }
 
+    /// A page as from a colouring book: recognised, always free, with its ink.
+    func testLineDrawing() throws {
+        let page = UIGraphicsImageRenderer(size: CGSize(width: 900, height: 700)).image { context in
+            UIColor.white.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 900, height: 700))
+            UIColor.black.setStroke()
+            let lines = UIBezierPath(rect: CGRect(x: 200, y: 300, width: 400, height: 300))
+            lines.move(to: CGPoint(x: 170, y: 300))
+            for point in [CGPoint(x: 400, y: 120), CGPoint(x: 630, y: 300)] { lines.addLine(to: point) }
+            lines.close()
+            lines.append(UIBezierPath(rect: CGRect(x: 350, y: 430, width: 100, height: 170)))
+            for x in [240.0, 490.0] { lines.append(UIBezierPath(rect: CGRect(x: x, y: 360, width: 70, height: 70))) }
+            lines.append(UIBezierPath(ovalIn: CGRect(x: 700, y: 60, width: 130, height: 130)))
+            lines.append(UIBezierPath(ovalIn: CGRect(x: 660, y: 330, width: 180, height: 200)))
+            lines.append(UIBezierPath(rect: CGRect(x: 730, y: 530, width: 40, height: 70)))
+            lines.lineWidth = 7
+            lines.stroke()
+        }
+        let file = URL.temporaryDirectory.appending(path: "page.png")
+        try XCTUnwrap(page.pngData()).write(to: file)
+        let app = launch(environment: ["COLORING_OWN_PHOTO": file.path])
+        XCTAssert(app.buttons["daily"].waitForExistence(timeout: 30))
+        openTab(app, "My Photos")
+        tap(app.buttons["Use Picture"], within: 20)
+        XCTAssert(app.buttons["start"].waitForExistence(timeout: 60))
+        wait("the drawing is there") { app.buttons["start"].isEnabled }
+        XCTAssert(app.staticTexts["amount"].label.contains("Line drawing"), app.staticTexts["amount"].label)
+        XCTAssertFalse(app.buttons["By numbers"].exists)
+        sleep(1)
+        keep("lines-setup")
+        app.buttons["start"].tap()
+        XCTAssert(app.buttons["finish"].waitForExistence(timeout: 20))
+        XCTAssertFalse(app.buttons["show-picture"].exists)
+        for i in 0..<4 { app.buttons["area-\(i)"].tap() }
+        wait("something to undo") { app.buttons["undo"].isEnabled }
+        sleep(1)
+        keep("lines-page")
+    }
+
     func testWithoutPictures() {
         let app = launch(hasLibrary: false)
         XCTAssert(app.staticTexts["Turn your own pictures into drawings"].waitForExistence(timeout: 20))

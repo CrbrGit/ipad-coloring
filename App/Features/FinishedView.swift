@@ -31,7 +31,7 @@ struct FinishedView: View {
             }
             .navigationTitle("Finished")
         }
-        .sheet(item: $selected) { FinishedDetail(item: $0) }
+        .sheet(item: $selected) { FinishedDetail(item: $0).presentationSizing(.page) }
     }
 }
 
@@ -104,7 +104,7 @@ private struct FinishedDetail: View {
                     LabeledContent("Areas", value: item.areas.formatted())
                     LabeledContent("Time", value: TimeText.clock(item.seconds))
                 }
-                .frame(height: 290)
+                .frame(height: 310)
             }
             .padding()
             .navigationTitle(PictureTitle.of(item.picture))

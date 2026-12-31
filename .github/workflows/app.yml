@@ -42,12 +42,15 @@ jobs:
       HOMEBREW_NO_AUTO_UPDATE: "1"
     steps:
       - uses: actions/checkout@v7
+      # Starting it takes minutes, so it does that during the build.
+      - name: Create the iPad Air 3 simulator
+        if: inputs.tests && inputs.oldest
+        run: |
+          xcrun simctl create "iPad Air (3rd generation)" "iPad Air (3rd generation)" "com.apple.CoreSimulator.SimRuntime.iOS-${SIMULATOR_OS//./-}"
+          xcrun simctl boot "iPad Air (3rd generation)"
       - run: command -v xcodegen || brew install --quiet xcodegen
       - name: Build and static checks
         run: scripts/build.sh sim
-      - name: Create the iPad Air 3 simulator
-        if: inputs.tests && inputs.oldest
-        run: xcrun simctl create "iPad Air (3rd generation)" "iPad Air (3rd generation)" "com.apple.CoreSimulator.SimRuntime.iOS-${SIMULATOR_OS//./-}"
       - name: Tests
         if: inputs.tests
         env:
